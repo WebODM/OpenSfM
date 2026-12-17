@@ -45,9 +45,13 @@ static int svToInt(std::string_view sv) {
 }
 
 static double svToDouble(std::string_view sv) {
+#ifdef __APPLE__
+  return std::strtod(std::string(sv).c_str(), nullptr);
+#else
   double val = 0.0;
   std::from_chars(sv.data(), sv.data() + sv.size(), val);
   return val;
+#endif
 }
 
 // Detect the tracks-file version from the first line of raw data.
